@@ -1,8 +1,8 @@
-%global min_libpmemobj_ver 1.9
-%global upstreamversion 1.9
+%global min_libpmemobj_ver 1.11.1
+%global upstreamversion 1.11
 
 Name:		libpmemobj-cpp
-Version:	1.9
+Version:	1.11
 Release:	1%{?dist}
 Summary:	C++ bindings for libpmemobj
 # Note: tests/external/libcxx is dual licensed using University of Illinois "BSD-Like" license and the MIT license. It's used only during development/testing and is NOT part of the binary RPM.
@@ -99,6 +99,10 @@ cd build
 %make_install
 
 %changelog
+* Wed Jan 26 2022 Bryan Gurney <bgurney@redhat.com> - 1.11-1
+- Update to upstream version 1.11
+- Related: rhbz#2009889
+
 * Mon Feb  1 2021 Jeff Moyer <jmoyer@redhat.com> - 1.9-1
 - Update to upstream version 1.9
 - get rid of % check, as the builtin tests now require packages we don't ship.
