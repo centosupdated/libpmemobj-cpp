@@ -4,7 +4,7 @@
 
 Name:		libpmemobj-cpp
 Version:	1.12
-Release:	7%{?dist}
+Release:	8%{?dist}
 Summary:	C++ bindings for libpmemobj
 # Note: tests/external/libcxx is dual licensed using University of Illinois "BSD-Like" license and the MIT license. It's used only during development/testing and is NOT part of the binary RPM.
 License:	BSD
@@ -13,6 +13,7 @@ URL:		http://pmem.io/pmdk/cpp_obj/
 Source0:	https://github.com/pmem/%{name}/archive/%{upstreamversion}.tar.gz#/%{name}-%{upstreamversion}.tar.gz
 
 Patch0:		0001-vector-Fix-undefined-behaviour-on-realloc.patch
+Patch1: 	0002-vector-fix-referencing-empty-array-rhel90.patch
 
 BuildRequires:	libpmemobj-devel >= %{min_libpmemobj_ver}
 BuildRequires:	cmake >= 3.3
@@ -99,6 +100,8 @@ HTML documentation for libpmemobj++.
 
 %prep
 %setup -q -n libpmemobj-cpp-%{upstreamversion}
+%patch0 -p1
+%patch1 -p1
 
 %build
 mkdir build
@@ -112,6 +115,11 @@ cd build
 %make_install
 
 %changelog
+* Mon Feb 28 2022 Bryan Gurney <bgurney@redhat.com> - 1.12-8
+- Apply patch to fix undefined behavior on realloc
+- Also add and apply patch to fix referencing empty array
+- Related: rhbz#2034641
+
 * Mon Jan 24 2022 Bryan Gurney <bgurney@redhat.com> - 1.12-7
 - Add patch to fix undefined behavior on realloc
 - Related: rhbz#2034641
