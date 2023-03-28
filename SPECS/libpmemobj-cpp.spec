@@ -1,19 +1,16 @@
 %global __cmake_in_source_build 1
 %global min_libpmemobj_ver 1.9
-%global upstreamversion 1.12
+%global upstreamversion 1.13.0
 
 Name:		libpmemobj-cpp
-Version:	1.12
-Release:	8%{?dist}
+Version:	1.13.0
+Release:	1%{?dist}
 Summary:	C++ bindings for libpmemobj
 # Note: tests/external/libcxx is dual licensed using University of Illinois "BSD-Like" license and the MIT license. It's used only during development/testing and is NOT part of the binary RPM.
 License:	BSD
 URL:		http://pmem.io/pmdk/cpp_obj/
 
 Source0:	https://github.com/pmem/%{name}/archive/%{upstreamversion}.tar.gz#/%{name}-%{upstreamversion}.tar.gz
-
-Patch0:		0001-vector-Fix-undefined-behaviour-on-realloc.patch
-Patch1: 	0002-vector-fix-referencing-empty-array-rhel90.patch
 
 BuildRequires:	libpmemobj-devel >= %{min_libpmemobj_ver}
 BuildRequires:	cmake >= 3.3
@@ -100,14 +97,12 @@ HTML documentation for libpmemobj++.
 
 %prep
 %setup -q -n libpmemobj-cpp-%{upstreamversion}
-%patch0 -p1
-%patch1 -p1
 
 %build
 mkdir build
 cd build
 # CXX_STANDARD=17 matters only for tests, it can be safely disabled in distros without c++17-compliant compiler
-%cmake .. -DCMAKE_INSTALL_DOCDIR=%{_docdir}/libpmemobj++ -DBUILD_TESTS=off -DCXX_STANDARD=17
+%cmake .. -DCMAKE_INSTALL_DOCDIR=%{_docdir}/libpmemobj++ -DBUILD_TESTS=off -DCXX_STANDARD=17 -DTESTS_USE_VALGRIND=OFF
 %make_build
 
 %install
@@ -115,6 +110,10 @@ cd build
 %make_install
 
 %changelog
+* Mon Oct 31 2022 Bryan Gurney <bgurney@redhat.com> - 1.13.0-1
+- Update to version 1.13.0
+- Resolves: rhbz#2136803
+
 * Mon Feb 28 2022 Bryan Gurney <bgurney@redhat.com> - 1.12-8
 - Apply patch to fix undefined behavior on realloc
 - Also add and apply patch to fix referencing empty array
